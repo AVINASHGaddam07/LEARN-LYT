@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>LearnLyt — Knowledge, kept.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="dashboard" aria-label="LearnLyt home">
+        <span class="brand-mark">L</span>
+        <span>learnlyt<span class="brand-period">.</span></span>
+      </a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-page="library"><span class="nav-icon">▤</span>My library<span class="nav-count" id="library-count">0</span></button>
+        <button class="nav-link" data-page="review"><span class="nav-icon">◷</span>Review queue<span class="nav-count queue-count" id="queue-count">0</span></button>
+        <button class="nav-link" data-page="analytics"><span class="nav-icon">▥</span>Insights</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-spark">✳</span>
+          <p class="tip-title">Small steps stick.</p>
+          <p class="tip-copy">A quick review today makes what you learn last longer.</p>
+        </div>
+        <div class="profile">
+          <span class="avatar">L</span>
+          <span><strong>Your learning space</strong><small>Personal library</small></span>
+          <span class="profile-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong id="page-crumb">Overview</strong></div>
+        <div class="topbar-actions">
+          <button class="button button-quiet" id="import-button" type="button"><span>↑</span> Import</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+          <button class="button button-primary" data-action="add"><span class="plus">+</span> Add a note</button>
+        </div>
+      </header>
+      <section id="page-content" aria-live="polite"></section>
+      <footer class="app-footer">
+        <span>Made for curious minds.</span>
+        <span class="storage-note"><span class="storage-dot"></span>Saved in this browser</span>
+      </footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

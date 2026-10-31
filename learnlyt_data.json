@@ -1,0 +1,35 @@
+[
+    {
+        "id": 1,
+        "title": "Binary Search",
+        "content": "Divide and conquer search on sorted arrays in O(log n) time.",
+        "category": "Algorithms",
+        "difficulty": "Medium",
+        "date_added": "2026-10-31 10:31",
+        "last_reviewed": "2026-10-31 10:31",
+        "review_count": 1,
+        "status": "Learning"
+    },
+    {
+        "id": 2,
+        "title": "List Comprehension",
+        "content": "[expr for x in iterable if cond] concise list creation",
+        "category": "Python",
+        "difficulty": "Easy",
+        "date_added": "2026-10-31 10:31",
+        "last_reviewed": "Never",
+        "review_count": 0,
+        "status": "New"
+    },
+    {
+        "id": 3,
+        "title": "Euler Totient Function",
+        "content": "Counts positive integers up to n that are relatively prime to n.",
+        "category": "Maths",
+        "difficulty": "Hard",
+        "date_added": "2026-10-31 10:31",
+        "last_reviewed": "Never",
+        "review_count": 0,
+        "status": "New"
+    }
+]
