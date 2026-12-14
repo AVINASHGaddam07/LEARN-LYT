@@ -3,55 +3,256 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f4">
+  <meta name="theme-color" content="#0f2f63">
   <title>LearnLyt — Knowledge, kept.</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm"
+    }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" data-page="dashboard" aria-label="LearnLyt home">
-        <span class="brand-mark">L</span>
-        <span>learnlyt<span class="brand-period">.</span></span>
-      </a>
-      <p class="sidebar-label">WORKSPACE</p>
-      <nav class="primary-nav" aria-label="Main navigation">
-        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span>Overview</button>
-        <button class="nav-link" data-page="library"><span class="nav-icon">▤</span>My library<span class="nav-count" id="library-count">0</span></button>
-        <button class="nav-link" data-page="review"><span class="nav-icon">◷</span>Review queue<span class="nav-count queue-count" id="queue-count">0</span></button>
-        <button class="nav-link" data-page="analytics"><span class="nav-icon">▥</span>Insights</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="sidebar-tip">
-          <span class="tip-spark">✳</span>
-          <p class="tip-title">Small steps stick.</p>
-          <p class="tip-copy">A quick review today makes what you learn last longer.</p>
-        </div>
-        <div class="profile">
-          <span class="avatar">L</span>
-          <span><strong>Your learning space</strong><small>Personal library</small></span>
-          <span class="profile-dots">···</span>
-        </div>
-      </div>
-    </aside>
+  <!-- Navy Intro Loader Curtain -->
+  <div id="intro-loader" class="intro-loader" aria-hidden="true">
+    <div class="loader-wordmark" id="loader-wordmark">
+      <svg class="brand-svg loader-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/>
+        <path d="M19.2 5.6a9 9 0 0 1 0 12.8"/>
+      </svg>
+      <span>LearnLyt</span>
+    </div>
+    <div class="loader-track">
+      <div class="loader-fill" id="loader-fill"></div>
+    </div>
+  </div>
 
-    <main class="main-content">
-      <header class="topbar">
-        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong id="page-crumb">Overview</strong></div>
-        <div class="topbar-actions">
-          <button class="button button-quiet" id="import-button" type="button"><span>↑</span> Import</button>
+  <main class="page-frame">
+    <!-- Deep-Navy Hero & Navigation Card -->
+    <section class="hero-card" aria-label="Workspace header">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <nav class="header-nav" aria-label="Main navigation">
+          <button class="header-link nav-link active" data-page="dashboard" type="button">Overview</button>
+          <button class="header-link nav-link" data-page="library" type="button">
+            My library <span class="header-badge" id="library-count">0</span>
+          </button>
+          <button class="header-link nav-link" data-page="review" type="button">
+            Review queue <span class="header-badge queue-count" id="queue-count">0</span>
+          </button>
+          <button class="header-link nav-link" data-page="analytics" type="button">Insights</button>
+        </nav>
+
+        <a class="brand" href="#" data-page="dashboard" aria-label="LearnLyt home">
+          <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/>
+            <path d="M19.2 5.6a9 9 0 0 1 0 12.8"/>
+          </svg>
+          <span>LearnLyt</span>
+        </a>
+
+        <div class="header-actions">
+          <button class="header-pill-tool" id="focus-timer-btn" type="button" title="Click to start/pause 25m focus timer (right-click to reset)">
+            <span class="timer-dot"></span>
+            <span id="focus-timer-display">25:00</span>
+          </button>
+          <button class="header-pill-tool" id="cmd-palette-btn" type="button" title="Command Palette (Ctrl+K)">
+            <span>Search</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="burger-btn theme-btn" id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <span id="theme-icon">☾</span>
+          </button>
+          <button class="header-text-btn" data-action="sync-json" type="button" title="Load notes from learnlyt_data.json">Sync JSON</button>
+          <button class="header-text-btn" data-action="reset-demo" type="button" title="Reset library to demo data">Reset demo</button>
+          <button class="header-text-btn" id="import-button" type="button">Import</button>
           <input id="import-file" type="file" accept=".json,application/json" hidden>
-          <button class="button button-primary" data-action="add"><span class="plus">+</span> Add a note</button>
+          <button class="pill-btn pill-light header-add-btn" data-action="add" type="button">
+            <span>Add a note</span>
+            <svg class="pill-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+          <button class="burger-btn" id="menu-open-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+          </button>
         </div>
       </header>
-      <section id="page-content" aria-live="polite"></section>
-      <footer class="app-footer">
-        <span>Made for curious minds.</span>
-        <span class="storage-note"><span class="storage-dot"></span>Saved in this browser</span>
-      </footer>
-    </main>
+
+      <div class="hero-body">
+        <div class="hero-eyebrow-row">
+          <span class="eyebrow eyebrow-light">
+            <span class="eyebrow-dot"></span>
+            Personal Knowledge Studio
+          </span>
+          <div class="breadcrumb">
+            <span>Workspace</span>
+            <span class="breadcrumb-slash">/</span>
+            <strong id="page-crumb">Overview</strong>
+          </div>
+        </div>
+
+        <h1 id="hero-title" class="hero-title" data-reveal-words>Knowledge Kept</h1>
+
+        <div class="hero-bottom">
+          <p class="hero-tagline" data-reveal-lines>
+            <span class="clip-line"><span class="clip-inner">Small steps stick.</span></span>
+            <span class="clip-line"><span class="clip-inner">Review what matters.</span></span>
+          </p>
+
+          <div class="hero-cluster">
+            <div class="glass-card hero-quick-card" data-inview data-delay="650">
+              <div class="glass-chip">
+                <span class="glass-chip-dot"></span>
+                <span>ACTIVE RECALL</span>
+              </div>
+              <div class="glass-card-copy">
+                <span class="glass-brand">Spaced Review</span>
+                <span class="glass-title">Daily Focus Queue</span>
+                <button class="glass-cta" data-page="review" type="button">Open queue &rarr;</button>
+              </div>
+            </div>
+
+            <article class="glass-card hero-stat-card" data-inview data-delay="780">
+              <div class="hero-stat-left">
+                <strong class="hero-stat-value" id="hero-total-count">0</strong>
+                <div class="avatar-dots" aria-hidden="true">
+                  <span style="background:#5790e6"></span>
+                  <span style="background:#c2e029"></span>
+                  <span style="background:#0b6e97"></span>
+                  <span style="background:#ffffff"></span>
+                </div>
+                <span class="hero-stat-caption">Concepts saved</span>
+              </div>
+              <button class="hero-stat-pill" data-action="topic-quiz" type="button">
+                <span>Quick Quiz</span>
+                <span>&rarr;</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile / Tablet Quick Nav Strip -->
+    <nav class="subnav-strip" aria-label="Workspace sections">
+      <button class="subnav-pill nav-link active" data-page="dashboard" type="button">Overview</button>
+      <button class="subnav-pill nav-link" data-page="library" type="button">My library</button>
+      <button class="subnav-pill nav-link" data-page="review" type="button">Review queue</button>
+      <button class="subnav-pill nav-link" data-page="analytics" type="button">Insights</button>
+    </nav>
+
+    <!-- Dynamic Workspace Views -->
+    <section id="page-content" class="workspace-content" aria-live="polite"></section>
+
+    <!-- Deep-Navy Footer -->
+    <footer id="contact" class="site-footer">
+      <div class="footer-cta-band">
+        <div>
+          <span class="eyebrow eyebrow-light">
+            <span class="eyebrow-dot"></span>
+            Keep learning
+          </span>
+          <p class="footer-headline" data-reveal-lines>
+            <span class="clip-line"><span class="clip-inner">Ready to</span></span>
+            <span class="clip-line"><span class="clip-inner">review?</span></span>
+          </p>
+        </div>
+        <button class="pill-btn pill-light" data-action="add" type="button" data-inview data-delay="150">
+          <span>Add a note</span>
+          <svg class="pill-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand-col">
+          <div class="brand">
+            <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/>
+              <path d="M19.2 5.6a9 9 0 0 1 0 12.8"/>
+            </svg>
+            <span>LearnLyt</span>
+          </div>
+          <p class="footer-blurb">A personal knowledge studio where active recall meets clean, focused study.</p>
+        </div>
+        <div class="footer-meta-bar">
+          <span>Made for curious minds.</span>
+          <span class="storage-note"><span class="storage-dot"></span>Saved in this browser</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Menu Overlay -->
+  <div id="menu-overlay" class="menu-overlay" aria-hidden="true">
+    <div class="menu-backdrop" id="menu-backdrop"></div>
+    <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <div class="menu-top">
+        <div class="brand">
+          <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/>
+            <path d="M19.2 5.6a9 9 0 0 1 0 12.8"/>
+          </svg>
+          <span>LearnLyt</span>
+        </div>
+        <button class="burger-btn menu-close-btn" id="menu-close-btn" type="button" aria-label="Close menu">
+          <svg class="x-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="menu-links" aria-label="Fullscreen navigation">
+        <button class="menu-link nav-link" data-page="dashboard" type="button">Overview</button>
+        <button class="menu-link nav-link" data-page="library" type="button">My library</button>
+        <button class="menu-link nav-link" data-page="review" type="button">Review queue</button>
+        <button class="menu-link nav-link" data-page="analytics" type="button">Insights</button>
+      </nav>
+
+      <div class="menu-footer">
+        <button class="pill-btn pill-light" id="menu-add-btn" type="button">
+          <span>Add a note</span>
+          <svg class="pill-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+        <div class="menu-secondary-actions">
+          <button class="header-text-btn" data-action="sync-json" id="menu-sync-btn" type="button">Sync JSON</button>
+          <button class="header-text-btn" id="menu-import-btn" type="button">Import JSON</button>
+          <button class="header-text-btn" id="menu-reset-btn" type="button">Reset demo</button>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Command Palette Overlay -->
+  <div id="cmd-palette-overlay" class="cmd-overlay" aria-hidden="true">
+    <div class="cmd-backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-search-wrap">
+        <span class="cmd-search-icon">⌕</span>
+        <input id="cmd-input" class="cmd-input" type="search" placeholder="Search notes, jump to a page, or run an action..." autocomplete="off">
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
   <div id="modal-root"></div>
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
 </body>
